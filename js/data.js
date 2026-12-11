@@ -1,111 +1,121 @@
-// Shared product catalogue, prices are in PKR.
-// Each product has: id, name, category, desc, price, image, rating, reviews, bestseller, sizes, flavours.
-const CATEGORIES = [
-  { key: "hot", label: "Hot Coffee" },
-  { key: "cold", label: "Cold Coffee" },
-  { key: "specialty", label: "Specialty Drinks" },
-  { key: "non-coffee", label: "Non-Coffee" },
-  { key: "food", label: "Food & Desserts" }
-];
+/* ============================================================
+   CodeAIBC Coffee — static product catalogue and settings
+   img() and findProduct() keep the same names used by the pages.
+   ============================================================ */
 
-const SIZES = {
-  small: { label: "Small", add: 0 },
-  medium: { label: "Medium", add: 120 },
-  large: { label: "Large", add: 240 }
+/* Build a Unsplash image URL at a fixed size */
+function img(id, w = 800) {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+}
+
+/* Photo ids used across the catalogue (all royalty-free Unsplash photos) */
+const PHOTOS = {
+  espresso: "photo-1510707577719-ae7c14805e3a",
+  latte: "photo-1561882468-9110e03e0f78",
+  cappuccino: "photo-1572442388796-11668a67e53d",
+  cold: "photo-1517701604599-bb29b565090c",
+  pastry: "photo-1555507036-ab1f4038808a",
+  cake: "photo-1563729784474-d77dbb933a9e",
+  matcha: "photo-1515823064-d6e0c04616a7",
+  tea: "photo-1576092768241-dec231879fc3",
+  juice: "photo-1600271886742-f049cd451bba",
+  hero: "photo-1495474472287-4d71bcdd2085",
+  roast: "photo-1447933601403-0c6688de566e",
+  beans: "photo-1559056199-641a0ac8b55e",
+  cafe: "photo-1554118811-1e0d58224f24",
+  brunch: "photo-1504754524776-8f4f37790ca0"
 };
 
-const MILK_OPTIONS = [
-  { key: "whole", label: "Whole Milk", add: 0 },
-  { key: "oat", label: "Oat Milk", add: 180 },
-  { key: "almond", label: "Almond Milk", add: 180 },
-  { key: "soy", label: "Soy Milk", add: 120 },
-  { key: "none", label: "No Milk", add: -60 }
+/* Categories shown on the menu */
+const CATEGORIES = [
+  { id: "hot", name: "Hot Coffee" },
+  { id: "cold", name: "Cold Coffee" },
+  { id: "specialty", name: "Specialty Drinks" },
+  { id: "nocoffee", name: "Non-Coffee" },
+  { id: "food", name: "Food & Desserts" }
 ];
 
-const SUGAR_LEVELS = ["No Sugar", "Less Sugar", "Regular", "Extra Sweet"];
-const FLAVOURS = [
-  { key: "none", label: "None", add: 0 },
-  { key: "vanilla", label: "Vanilla", add: 60 },
-  { key: "caramel", label: "Caramel", add: 60 },
-  { key: "hazelnut", label: "Hazelnut", add: 80 }
-];
-
+/* Base price in PKR. Sizes add to the base price. */
+const SIZE_PRICES = { small: 0, medium: 80, large: 160 };
+const MILK_PRICES = { whole: 0, oat: 120, almond: 120, soy: 100 };
 const EXTRA_SHOT_PRICE = 150;
+const FLAVOUR_PRICE = 60;
 
-const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`;
-
+/* Product catalogue */
 const PRODUCTS = [
-  // Hot coffee
-  { id: "espresso", name: "Espresso", category: "hot", desc: "A bold, concentrated shot with rich crema and deep caramel notes.", price: 380, image: img("photo-1510707577719-ae7c14805e3a"), rating: 4.8, reviews: 212, bestseller: true, iced: false, sizes: false },
-  { id: "double-espresso", name: "Double Espresso", category: "hot", desc: "Two shots of our house espresso for an intense, energising kick.", price: 480, image: img("photo-1579992357154-faf4bde95b3d"), rating: 4.7, reviews: 98, iced: false, sizes: false },
-  { id: "americano", name: "Americano", category: "hot", desc: "Espresso diluted with hot water for a smooth, clean cup.", price: 420, image: img("photo-1521302080334-4bebac2763a6"), rating: 4.6, reviews: 140, iced: true, sizes: true },
-  { id: "cappuccino", name: "Cappuccino", category: "hot", desc: "Equal parts espresso, steamed milk and velvety foam.", price: 560, image: img("photo-1572442388796-11668a67e53d"), rating: 4.9, reviews: 340, bestseller: true, iced: false, sizes: true },
-  { id: "cafe-latte", name: "Café Latte", category: "hot", desc: "Silky steamed milk poured over a double shot of espresso.", price: 580, image: img("photo-1561047029-3000c68339ca"), rating: 4.8, reviews: 290, bestseller: true, iced: true, sizes: true },
-  { id: "flat-white", name: "Flat White", category: "hot", desc: "Micro-foam milk layered on a ristretto for a velvety texture.", price: 540, image: img("photo-1577968897966-3d4325b36b61"), rating: 4.7, reviews: 110, iced: false, sizes: true },
-  { id: "mocha", name: "Mocha", category: "hot", desc: "Espresso, dark chocolate and steamed milk, topped with cream.", price: 620, image: img("photo-1578314675249-a6910f80cc4e"), rating: 4.7, reviews: 176, iced: true, sizes: true },
-  { id: "caramel-macchiato", name: "Caramel Macchiato", category: "hot", desc: "Vanilla milk, espresso and a golden caramel drizzle.", price: 640, image: img("photo-1485808191679-5f86510681a2"), rating: 4.8, reviews: 201, bestseller: true, iced: true, sizes: true },
-  { id: "spanish-latte", name: "Spanish Latte", category: "hot", desc: "Espresso with sweetened condensed milk for a creamy, rich taste.", price: 600, image: img("photo-1534778101976-62847782c213"), rating: 4.9, reviews: 260, iced: true, sizes: true },
-  { id: "vanilla-latte", name: "Vanilla Latte", category: "hot", desc: "Smooth latte infused with real Madagascar vanilla syrup.", price: 590, image: img("photo-1570968915860-54d5c301fa9f"), rating: 4.6, reviews: 150, iced: true, sizes: true },
+  { id: "espresso", name: "Espresso", cat: "hot", price: 390, img: img(PHOTOS.espresso), rating: 4.8, reviews: 212, bestseller: true, desc: "A bold, concentrated shot pulled from our signature dark-roast blend. Rich crema, deep chocolate notes." },
+  { id: "double-espresso", name: "Double Espresso", cat: "hot", price: 490, img: img(PHOTOS.espresso), rating: 4.7, reviews: 96, desc: "Two shots of our house espresso for a stronger, longer finish." },
+  { id: "americano", name: "Americano", cat: "hot", price: 420, img: img(PHOTOS.roast), rating: 4.6, reviews: 143, desc: "Espresso lengthened with hot water for a clean, smooth cup." },
+  { id: "cappuccino", name: "Cappuccino", cat: "hot", price: 590, img: img(PHOTOS.cappuccino), rating: 4.9, reviews: 301, bestseller: true, desc: "Equal parts espresso, steamed milk and velvety micro-foam." },
+  { id: "cafe-latte", name: "Café Latte", cat: "hot", price: 620, img: img(PHOTOS.latte), rating: 4.8, reviews: 260, bestseller: true, desc: "Smooth espresso balanced with silky steamed milk." },
+  { id: "flat-white", name: "Flat White", cat: "hot", price: 610, img: img(PHOTOS.latte), rating: 4.7, reviews: 120, desc: "A double ristretto with micro-textured milk for a velvety finish." },
+  { id: "mocha", name: "Mocha", cat: "hot", price: 650, img: img(PHOTOS.cappuccino), rating: 4.6, reviews: 175, desc: "Espresso, dark chocolate and steamed milk, topped with cream." },
+  { id: "caramel-macchiato", name: "Caramel Macchiato", cat: "hot", price: 680, img: img(PHOTOS.latte), rating: 4.8, reviews: 189, desc: "Vanilla, steamed milk, espresso and a caramel drizzle." },
+  { id: "spanish-latte", name: "Spanish Latte", cat: "hot", price: 660, img: img(PHOTOS.latte), rating: 4.7, reviews: 134, desc: "Sweetened condensed milk meets espresso for a creamy, indulgent cup." },
+  { id: "vanilla-latte", name: "Vanilla Latte", cat: "hot", price: 640, img: img(PHOTOS.latte), rating: 4.6, reviews: 98, desc: "Espresso and steamed milk sweetened with house vanilla syrup." },
 
-  // Cold coffee
-  { id: "iced-americano", name: "Iced Americano", category: "cold", desc: "Chilled espresso over ice and cold water. Crisp and refreshing.", price: 430, image: img("photo-1517701604599-bb29b565090c"), rating: 4.6, reviews: 120, iced: true, sizes: true },
-  { id: "iced-latte", name: "Iced Latte", category: "cold", desc: "Espresso, cold milk and ice in a tall, refreshing glass.", price: 560, image: img("photo-1461023058943-07fcbe16d735"), rating: 4.7, reviews: 230, bestseller: true, iced: true, sizes: true },
-  { id: "iced-spanish-latte", name: "Iced Spanish Latte", category: "cold", desc: "Our Spanish latte served over ice for a sweet, creamy chill.", price: 620, image: img("photo-1517487881594-2787fef5ebf7"), rating: 4.8, reviews: 185, iced: true, sizes: true },
-  { id: "iced-mocha", name: "Iced Mocha", category: "cold", desc: "Chocolate, espresso and cold milk over crushed ice.", price: 640, image: img("photo-1592663527359-cf6642f54cff"), rating: 4.7, reviews: 142, iced: true, sizes: true },
-  { id: "cold-brew", name: "Cold Brew", category: "cold", desc: "Slow-steeped for 18 hours for a smooth, low-acid finish.", price: 520, image: img("photo-1499638673689-79a0b5115d87"), rating: 4.9, reviews: 310, bestseller: true, iced: true, sizes: true },
-  { id: "iced-caramel-macchiato", name: "Iced Caramel Macchiato", category: "cold", desc: "Layers of vanilla, milk, espresso and caramel over ice.", price: 660, image: img("photo-1579888944880-d98341245702"), rating: 4.8, reviews: 198, iced: true, sizes: true },
-  { id: "frappuccino", name: "Frappuccino", category: "cold", desc: "Blended coffee, ice and cream topped with whipped cream.", price: 690, image: img("photo-1572490122747-3968b75cc699"), rating: 4.7, reviews: 165, iced: true, sizes: true },
+  { id: "iced-americano", name: "Iced Americano", cat: "cold", price: 450, img: img(PHOTOS.cold), rating: 4.6, reviews: 110, desc: "Chilled espresso over ice and water. Crisp and refreshing." },
+  { id: "iced-latte", name: "Iced Latte", cat: "cold", price: 640, img: img(PHOTOS.cold), rating: 4.8, reviews: 230, bestseller: true, desc: "Espresso poured over milk and ice for a smooth, cool latte." },
+  { id: "iced-spanish-latte", name: "Iced Spanish Latte", cat: "cold", price: 690, img: img(PHOTOS.cold), rating: 4.7, reviews: 90, desc: "Our Spanish latte served chilled over ice." },
+  { id: "iced-mocha", name: "Iced Mocha", cat: "cold", price: 680, img: img(PHOTOS.cold), rating: 4.6, reviews: 84, desc: "Chocolate, espresso and milk over ice, finished with whipped cream." },
+  { id: "cold-brew", name: "Cold Brew", cat: "cold", price: 580, img: img(PHOTOS.roast), rating: 4.9, reviews: 167, bestseller: true, desc: "Slow-steeped for 18 hours for a naturally sweet, low-acid brew." },
+  { id: "iced-caramel-macchiato", name: "Iced Caramel Macchiato", cat: "cold", price: 710, img: img(PHOTOS.cold), rating: 4.7, reviews: 102, desc: "Layered vanilla, milk, espresso and caramel over ice." },
+  { id: "frappuccino", name: "Frappuccino", cat: "cold", price: 750, img: img(PHOTOS.cold), rating: 4.5, reviews: 77, desc: "Blended coffee, ice and cream with a sweet caramel finish." },
 
-  // Specialty
-  { id: "hazelnut-latte", name: "Hazelnut Latte", category: "specialty", desc: "Roasted hazelnut syrup folded into our signature latte.", price: 630, image: img("photo-1544787219-7f47ccb76574"), rating: 4.7, reviews: 112, iced: true, sizes: true },
-  { id: "brown-sugar-latte", name: "Brown Sugar Latte", category: "specialty", desc: "Slow-cooked brown sugar syrup with milk and espresso.", price: 640, image: img("photo-1517256064527-09c73fc73e38"), rating: 4.8, reviews: 133, iced: true, sizes: true },
-  { id: "pistachio-latte", name: "Pistachio Latte", category: "specialty", desc: "Nutty pistachio cream blended into a smooth espresso latte.", price: 680, image: img("photo-1559056199-641a0ac8b55e"), rating: 4.6, reviews: 88, iced: true, sizes: true },
-  { id: "signature-house-coffee", name: "Signature House Coffee", category: "specialty", desc: "Our own blend with notes of dark chocolate, citrus and cocoa.", price: 500, image: img("photo-1447933601403-0c6688de566e"), rating: 4.9, reviews: 260, bestseller: true, iced: true, sizes: true },
-  { id: "honey-cinnamon-latte", name: "Honey Cinnamon Latte", category: "specialty", desc: "Wildflower honey and a dusting of cinnamon in a warm latte.", price: 610, image: img("photo-1572286258217-215b1bfbc1d4"), rating: 4.7, reviews: 97, iced: false, sizes: true },
+  { id: "hazelnut-latte", name: "Hazelnut Latte", cat: "specialty", price: 690, img: img(PHOTOS.latte), rating: 4.7, reviews: 88, desc: "Roasted hazelnut syrup folded into our signature latte." },
+  { id: "brown-sugar-latte", name: "Brown Sugar Latte", cat: "specialty", price: 690, img: img(PHOTOS.latte), rating: 4.8, reviews: 141, desc: "Slow-melted brown sugar syrup and espresso with cold-foam topping." },
+  { id: "pistachio-latte", name: "Pistachio Latte", cat: "specialty", price: 720, img: img(PHOTOS.latte), rating: 4.6, reviews: 64, desc: "Toasted pistachio paste, espresso and steamed milk." },
+  { id: "signature-house-coffee", name: "Signature House Coffee", cat: "specialty", price: 620, img: img(PHOTOS.roast), rating: 5.0, reviews: 255, bestseller: true, desc: "Our secret single-origin blend with notes of cocoa, orange and toffee." },
+  { id: "honey-cinnamon-latte", name: "Honey Cinnamon Latte", cat: "specialty", price: 670, img: img(PHOTOS.latte), rating: 4.7, reviews: 79, desc: "Wildflower honey and cinnamon warmed into a creamy latte." },
 
-  // Non-coffee
-  { id: "matcha-latte", name: "Matcha Latte", category: "non-coffee", desc: "Ceremonial-grade matcha whisked with steamed milk.", price: 620, image: img("photo-1515823064-d6e0c04616a7"), rating: 4.6, reviews: 124, iced: true, sizes: true },
-  { id: "hot-chocolate", name: "Hot Chocolate", category: "non-coffee", desc: "Rich Belgian chocolate melted into creamy steamed milk.", price: 540, image: img("photo-1517578239113-b03992dcdd25"), rating: 4.7, reviews: 143, iced: false, sizes: true },
-  { id: "iced-chocolate", name: "Iced Chocolate", category: "non-coffee", desc: "Chilled chocolate milk over ice with whipped cream.", price: 560, image: img("photo-1572490122747-3968b75cc699"), rating: 4.5, reviews: 77, iced: true, sizes: true },
-  { id: "fresh-juices", name: "Fresh Juices", category: "non-coffee", desc: "Cold-pressed seasonal fruit juice, made to order.", price: 480, image: img("photo-1600271886742-f049cd451bba"), rating: 4.5, reviews: 64, iced: true, sizes: true },
-  { id: "milkshakes", name: "Milkshakes", category: "non-coffee", desc: "Thick hand-blended shakes in vanilla, chocolate or strawberry.", price: 590, image: img("photo-1572490122747-3968b75cc699"), rating: 4.6, reviews: 109, iced: true, sizes: true },
-  { id: "herbal-tea", name: "Herbal Tea", category: "non-coffee", desc: "A calming blend of chamomile, mint and lemongrass.", price: 380, image: img("photo-1564890369478-c89ca6d9cde9"), rating: 4.4, reviews: 56, iced: true, sizes: false },
+  { id: "matcha-latte", name: "Matcha Latte", cat: "nocoffee", price: 650, img: img(PHOTOS.matcha), rating: 4.6, reviews: 120, desc: "Ceremonial-grade matcha whisked with steamed milk." },
+  { id: "hot-chocolate", name: "Hot Chocolate", cat: "nocoffee", price: 560, img: img(PHOTOS.cafe), rating: 4.7, reviews: 99, desc: "Belgian dark chocolate, steamed milk and marshmallows." },
+  { id: "iced-chocolate", name: "Iced Chocolate", cat: "nocoffee", price: 600, img: img(PHOTOS.cold), rating: 4.6, reviews: 61, desc: "Chilled chocolate milk over ice with a cocoa dusting." },
+  { id: "fresh-juices", name: "Fresh Juices", cat: "nocoffee", price: 490, img: img(PHOTOS.juice), rating: 4.5, reviews: 53, desc: "Cold-pressed seasonal fruit juice, made to order." },
+  { id: "milkshakes", name: "Milkshakes", cat: "nocoffee", price: 580, img: img(PHOTOS.cold), rating: 4.6, reviews: 72, desc: "Thick hand-blended shakes in vanilla, chocolate or strawberry." },
+  { id: "herbal-tea", name: "Herbal Tea", cat: "nocoffee", price: 380, img: img(PHOTOS.tea), rating: 4.4, reviews: 40, desc: "A selection of caffeine-free herbal infusions." },
 
-  // Food & desserts
-  { id: "chocolate-brownies", name: "Chocolate Brownies", category: "food", desc: "Fudgy dark chocolate brownie with a crisp top.", price: 350, image: img("photo-1606313564200-e75d5e30476c"), rating: 4.8, reviews: 201, bestseller: true, iced: false, sizes: false },
-  { id: "croissants", name: "Croissants", category: "food", desc: "Flaky, buttery layers baked fresh every morning.", price: 320, image: img("photo-1555507036-ab1f4038808a"), rating: 4.7, reviews: 180, iced: false, sizes: false },
-  { id: "cheesecake", name: "Cheesecake", category: "food", desc: "Creamy baked cheesecake on a crunchy biscuit base.", price: 520, image: img("photo-1533134242443-d4fd215305ad"), rating: 4.8, reviews: 166, iced: false, sizes: false },
-  { id: "chocolate-cookies", name: "Chocolate Cookies", category: "food", desc: "Soft-centred cookies loaded with dark chocolate chunks.", price: 260, image: img("photo-1499636136210-6f4ee915583e"), rating: 4.6, reviews: 92, iced: false, sizes: false },
-  { id: "cinnamon-rolls", name: "Cinnamon Rolls", category: "food", desc: "Warm spiral rolls with cinnamon sugar and cream cheese glaze.", price: 390, image: img("photo-1509365390695-33aee754301f"), rating: 4.8, reviews: 154, iced: false, sizes: false },
-  { id: "sandwiches", name: "Sandwiches", category: "food", desc: "Toasted artisan bread with chicken, pesto and fresh greens.", price: 680, image: img("photo-1528735602780-2552fd46c7af"), rating: 4.5, reviews: 70, iced: false, sizes: false },
-  { id: "waffles", name: "Waffles", category: "food", desc: "Golden Belgian waffles with maple syrup and berries.", price: 620, image: img("photo-1562376552-0d160a2f238d"), rating: 4.7, reviews: 118, iced: false, sizes: false },
-  { id: "muffins", name: "Muffins", category: "food", desc: "Moist blueberry muffins with a golden sugar crust.", price: 300, image: img("photo-1607958996333-41aef7caefaa"), rating: 4.5, reviews: 83, iced: false, sizes: false }
+  { id: "chocolate-brownies", name: "Chocolate Brownies", cat: "food", price: 420, img: img(PHOTOS.cake), rating: 4.8, reviews: 150, bestseller: true, desc: "Fudgy dark chocolate brownie with a crisp top." },
+  { id: "croissants", name: "Croissants", cat: "food", price: 360, img: img(PHOTOS.pastry), rating: 4.7, reviews: 133, desc: "Buttery, flaky, baked fresh every morning." },
+  { id: "cheesecake", name: "Cheesecake", cat: "food", price: 550, img: img(PHOTOS.cake), rating: 4.7, reviews: 110, desc: "Creamy New York-style slice with a biscuit base." },
+  { id: "chocolate-cookies", name: "Chocolate Cookies", cat: "food", price: 280, img: img(PHOTOS.pastry), rating: 4.5, reviews: 74, desc: "Soft-baked cookies loaded with chocolate chunks." },
+  { id: "cinnamon-rolls", name: "Cinnamon Rolls", cat: "food", price: 450, img: img(PHOTOS.pastry), rating: 4.8, reviews: 118, desc: "Swirled cinnamon sugar with a cream-cheese glaze." },
+  { id: "sandwiches", name: "Sandwiches", cat: "food", price: 690, img: img(PHOTOS.brunch), rating: 4.5, reviews: 63, desc: "Freshly made on artisan bread with seasonal fillings." },
+  { id: "waffles", name: "Waffles", cat: "food", price: 620, img: img(PHOTOS.brunch), rating: 4.6, reviews: 92, desc: "Crisp Belgian waffles with maple syrup and berries." },
+  { id: "muffins", name: "Muffins", cat: "food", price: 340, img: img(PHOTOS.cake), rating: 4.5, reviews: 58, desc: "Morning muffins in blueberry, banana or double chocolate." }
 ];
 
-// Each product ALSO gets a default stock level; admin can change it.
-const DEFAULT_STOCK = 50;
-
+/* Coupon codes. type: "percent" or "flat" (PKR) */
 const COUPONS = {
   WELCOME10: { type: "percent", value: 10, label: "10% off your order" },
-  COFFEE200: { type: "flat", value: 200, label: "Rs. 200 off" },
-  FREEDRINK: { type: "flat", value: 500, label: "Free drink worth Rs. 500" }
+  COFFEE100: { type: "flat", value: 100, label: "PKR 100 off" },
+  CLUB20: { type: "percent", value: 20, label: "20% Coffee Club discount" }
 };
 
-const DELIVERY = { fee: 250, freeAbove: 3000 };
-const TAX_RATE = 0.0; // no tax applied in demo
+/* Delivery and pickup settings */
+const DELIVERY = { fee: 150, freeAbove: 3000 };
 
-const RESERVATION_SETTINGS = {
-  tables: { indoor: 8, outdoor: 4 },
-  seatsPerTable: 4,
-  openHour: 9,
+/* Table reservation settings */
+const RESERVATION = {
+  openHour: 8,
   closeHour: 22,
-  slotMinutes: 60
+  slotMinutes: 30,
+  tables: { indoor: 8, outdoor: 4 },
+  maxGuests: 8
 };
 
-const ORDER_STATUSES = ["Pending", "Accepted", "Preparing", "Ready for Pickup", "Out for Delivery", "Delivered", "Cancelled"];
+/* Loyalty: points per PKR spent and redemption value */
+const LOYALTY = {
+  pointsPerRupee: 0.02,
+  redeemPoints: 100,
+  levels: [
+    { name: "Bronze", min: 0 },
+    { name: "Silver", min: 1000 },
+    { name: "Gold", min: 3000 }
+  ]
+};
 
-const TIERS = [
-  { name: "Bronze", min: 0, perk: "1 point per Rs. 100" },
-  { name: "Silver", min: 500, perk: "1.25 points per Rs. 100" },
-  { name: "Gold", min: 1500, perk: "1.5 points per Rs. 100 + 5% off" }
-];
+/* Find a product by its id */
+function findProduct(id) {
+  return PRODUCTS.find(p => p.id === id) || null;
+}
