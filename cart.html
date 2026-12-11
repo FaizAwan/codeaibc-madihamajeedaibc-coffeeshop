@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart & Checkout | Ember & Bean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">Free delivery on orders over PKR 3,000 &middot; Use code <strong>BREW10</strong> for 10% off</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">&#9749;</span><span class="logo-text">Ember <em>&amp;</em> Bean</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link" data-page="index">Home</a>
+        <a href="menu.html" class="nav-link" data-page="menu">Menu</a>
+        <a href="about.html" class="nav-link" data-page="about">About</a>
+        <a href="story.html" class="nav-link" data-page="story">Our Story</a>
+        <a href="reservations.html" class="nav-link" data-page="reservations">Reservations</a>
+        <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">&#128269;</button>
+        <a href="account.html" class="icon-btn" aria-label="Account">&#128100;</a>
+        <a href="account.html#wishlist" class="icon-btn" aria-label="Wishlist">&#9825;<span class="badge" id="wishBadge">0</span></a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">&#128722;<span class="badge" id="cartBadge">0</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar"><div class="container"><input type="search" id="searchInput" placeholder="Search drinks and food..." aria-label="Search products"></div></div>
+  </header>
+
+  <section class="page-hero small">
+    <div class="container">
+      <span class="eyebrow">Your Order</span>
+      <h1>Cart &amp; Checkout</h1>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div id="cartEmpty" class="empty-state" hidden>
+        <h2>Your cart is empty</h2>
+        <p>Let us brew something special for you.</p>
+        <a href="menu.html" class="btn btn-primary">Browse the Menu</a>
+      </div>
+
+      <div class="cart-layout" id="cartLayout">
+        <!-- Left: items -->
+        <div>
+          <div class="card-panel">
+            <h3>Items</h3>
+            <div id="cartItems"></div>
+          </div>
+
+          <div class="card-panel">
+            <h3>Customer Details</h3>
+            <div class="form-grid">
+              <label>Full name<input id="cName" type="text" required></label>
+              <label>Phone<input id="cPhone" type="tel" placeholder="03XXXXXXXXX" required></label>
+              <label>Email<input id="cEmail" type="email" required></label>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <h3>Fulfilment</h3>
+            <div class="radio-group">
+              <label class="radio-card"><input type="radio" name="fulfil" value="delivery" checked> Delivery</label>
+              <label class="radio-card"><input type="radio" name="fulfil" value="pickup"> Pickup</label>
+            </div>
+            <div id="deliveryFields">
+              <label>Delivery address<textarea id="cAddress" rows="2" placeholder="House, street, area, city"></textarea></label>
+            </div>
+            <div class="form-grid">
+              <label>Pickup / delivery date<input id="cDate" type="date"></label>
+              <label>Time<input id="cTime" type="time" value="12:00"></label>
+            </div>
+            <label>Order notes<textarea id="cNotes" rows="2" placeholder="Allergies, gift message, etc."></textarea></label>
+          </div>
+
+          <div class="card-panel">
+            <h3>Payment</h3>
+            <div class="radio-group">
+              <label class="radio-card"><input type="radio" name="pay" value="cod" checked> Cash on Delivery</label>
+              <label class="radio-card"><input type="radio" name="pay" value="online"> Online Payment (demo)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: summary -->
+        <aside class="card-panel summary">
+          <h3>Order Summary</h3>
+          <div class="coupon-row">
+            <input id="couponInput" type="text" placeholder="Coupon code">
+            <button class="btn btn-outline" id="applyCoupon" type="button">Apply</button>
+          </div>
+          <p class="form-msg" id="couponMsg"></p>
+          <div class="sum-line"><span>Subtotal</span><span id="sumSub">PKR 0</span></div>
+          <div class="sum-line"><span>Discount</span><span id="sumDisc">- PKR 0</span></div>
+          <div class="sum-line"><span>Delivery</span><span id="sumDel">PKR 0</span></div>
+          <div class="sum-line total"><span>Total</span><span id="sumTotal">PKR 0</span></div>
+          <button class="btn btn-primary full" id="placeOrder" type="button">Place Order</button>
+          <p class="muted small-note">Delivery: PKR 250 (free over PKR 3,000). Pickup is free.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="logo light"><span class="logo-mark">&#9749;</span><span class="logo-text">Ember <em>&amp;</em> Bean</span></a><p class="muted">Every Sip Tells a Story.</p></div>
+      <div><h4>Explore</h4><a href="menu.html">Menu</a><a href="about.html">About</a><a href="reservations.html">Reservations</a></div>
+      <div><h4>Account</h4><a href="account.html">My Account</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a></div>
+      <div><h4>Visit</h4><p class="muted">12 Gulberg III, Lahore<br>+92 300 1234567</p></div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Ember &amp; Bean. All rights reserved.</div>
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

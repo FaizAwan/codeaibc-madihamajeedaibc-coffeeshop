@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember & Bean | Every Sip Tells a Story</title>
+  <meta name="description" content="Premium specialty coffee café. Brewed with passion, served with love.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announcement">
+    Free delivery on orders over PKR 3,000 &middot; Use code <strong>BREW10</strong> for 10% off your first order
+  </div>
+
+  <!-- Header / navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo" aria-label="Ember & Bean home">
+        <span class="logo-mark">&#9749;</span>
+        <span class="logo-text">Ember <em>&amp;</em> Bean</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-page="index">Home</a>
+        <a href="menu.html" class="nav-link" data-page="menu">Menu</a>
+        <a href="about.html" class="nav-link" data-page="about">About</a>
+        <a href="story.html" class="nav-link" data-page="story">Our Story</a>
+        <a href="reservations.html" class="nav-link" data-page="reservations">Reservations</a>
+        <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">&#128269;</button>
+        <a href="account.html" class="icon-btn" aria-label="Account">&#128100;</a>
+        <a href="account.html#wishlist" class="icon-btn" aria-label="Wishlist">&#9825;<span class="badge" id="wishBadge">0</span></a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">&#128722;<span class="badge" id="cartBadge">0</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <div class="container">
+        <input type="search" id="searchInput" placeholder="Search drinks and food..." aria-label="Search products">
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" style="background-image:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1800&q=80')">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <span class="eyebrow fade-up">Specialty Coffee Café</span>
+      <h1 class="fade-up">Brewed with Passion, <em>Served with Love.</em></h1>
+      <p class="fade-up delay-1">Discover the art of exceptional coffee.</p>
+      <div class="hero-buttons fade-up delay-2">
+        <a href="menu.html" class="btn btn-primary">Explore Menu</a>
+        <a href="menu.html?order=1" class="btn btn-outline">Order Now</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <main>
+    <!-- Featured -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Featured</span>
+          <h2>Featured Coffee</h2>
+          <p>Our most loved cup, handpicked by our head barista.</p>
+        </div>
+        <div class="featured reveal">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=1000&q=80" alt="Signature House Coffee" class="featured-img">
+          <div class="featured-body">
+            <span class="eyebrow">Signature</span>
+            <h3>Signature House Coffee</h3>
+            <p>A velvety blend of single-origin Ethiopian and Colombian beans, roasted medium for layered notes of dark cherry, cocoa and caramel.</p>
+            <div class="price-line">From <strong>PKR 480</strong></div>
+            <a href="product.html?id=p-signature" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bestsellers -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Loved by Many</span>
+          <h2>Bestselling Drinks</h2>
+        </div>
+        <div class="grid-4" id="bestsellers"></div>
+      </div>
+    </section>
+
+    <!-- Specialties -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Crafted Differently</span>
+          <h2>Our Specialties</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card specialty reveal">
+            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Hazelnut latte">
+            <div class="card-body"><h3>Hazelnut Latte</h3><p>Toasted hazelnut syrup with silky steamed milk.</p></div>
+          </article>
+          <article class="card specialty reveal">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80" alt="Pistachio latte">
+            <div class="card-body"><h3>Pistachio Latte</h3><p>Ground pistachio, a whisper of vanilla and espresso.</p></div>
+          </article>
+          <article class="card specialty reveal">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Honey cinnamon latte">
+            <div class="card-body"><h3>Honey Cinnamon Latte</h3><p>Wildflower honey and a dusting of Ceylon cinnamon.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal -->
+    <section class="section section-espresso">
+      <div class="container">
+        <div class="section-head light reveal">
+          <span class="eyebrow">Limited Time</span>
+          <h2>Seasonal Collections</h2>
+        </div>
+        <div class="grid-3">
+          <article class="season-card reveal" style="background-image:url('https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=900&q=80')">
+            <div class="season-inner"><span>Spring</span><h3>Pistachio Bloom</h3><p>Available until May</p></div>
+          </article>
+          <article class="season-card reveal" style="background-image:url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80')">
+            <div class="season-inner"><span>Summer</span><h3>Iced Honey Cold Brew</h3><p>Available until August</p></div>
+          </article>
+          <article class="season-card reveal" style="background-image:url('https://images.unsplash.com/photo-1545665277-5937489579f2?auto=format&fit=crop&w=900&q=80')">
+            <div class="season-inner"><span>Winter</span><h3>Spiced Mocha Nights</h3><p>Available until February</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About coffee + process -->
+    <section class="section">
+      <div class="container split">
+        <div class="reveal">
+          <span class="eyebrow">Our Coffee</span>
+          <h2>About Our Coffee</h2>
+          <p>We source directly from smallholder farms in Ethiopia, Colombia and Guatemala. Every batch is roasted in small lots, rested for 72 hours and tasted before it ever reaches your cup.</p>
+          <p>Our promise is simple: traceable beans, fair prices for growers and a cup that tastes like the place it came from.</p>
+        </div>
+        <img class="rounded-img reveal" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80" alt="Coffee beans roasting">
+      </div>
+    </section>
+
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">From Farm to Cup</span>
+          <h2>The Coffee-Making Process</h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><span>01</span><h4>Harvest</h4><p>Cherries are picked only when fully ripe.</p></div>
+          <div class="step reveal"><span>02</span><h4>Roast</h4><p>Small-batch roasting to unlock flavour.</p></div>
+          <div class="step reveal"><span>03</span><h4>Grind</h4><p>Ground fresh to the second before brewing.</p></div>
+          <div class="step reveal"><span>04</span><h4>Pour</h4><p>Extracted by a trained barista, by hand.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kind Words</span>
+          <h2>What Our Guests Say</h2>
+        </div>
+        <div class="grid-3">
+          <blockquote class="testimonial reveal"><p>"The most beautiful flat white I have had in the city. Every visit feels special."</p><footer>&mdash; Ayesha K.</footer></blockquote>
+          <blockquote class="testimonial reveal"><p>"The Pistachio Latte is a dream. Friendly staff and a cosy, elegant space."</p><footer>&mdash; Hamza R.</footer></blockquote>
+          <blockquote class="testimonial reveal"><p>"I reserve a table here every Sunday. It feels like my second home."</p><footer>&mdash; Sara M.</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram gallery -->
+    <section class="section section-cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">@emberandbean</span>
+          <h2>Follow Our Journey</h2>
+        </div>
+        <div class="gallery reveal">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="Latte art">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Coffee and croissant">
+          <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" alt="Cafe interior">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&q=80" alt="Coffee cup close-up">
+          <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=600&q=80" alt="Iced coffee">
+          <img src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=600&q=80" alt="Barista pouring">
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+      <div class="container narrow reveal">
+        <span class="eyebrow">Stay Connected</span>
+        <h2>Join the Coffee Club Newsletter</h2>
+        <p>Get seasonal launches, member offers and a 10% welcome coupon.</p>
+        <form id="newsletterForm" class="inline-form">
+          <input type="email" id="newsEmail" placeholder="you@example.com" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p class="form-msg" id="newsMsg"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo light"><span class="logo-mark">&#9749;</span><span class="logo-text">Ember <em>&amp;</em> Bean</span></a>
+        <p class="muted">Every Sip Tells a Story.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="menu.html">Menu</a><a href="about.html">About</a><a href="story.html">Our Story</a><a href="reservations.html">Reservations</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="account.html">My Account</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a><a href="admin.html">Admin</a>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p class="muted">12 Gulberg III, Lahore<br>Daily 8:00 &ndash; 23:00<br>+92 300 1234567</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Ember &amp; Bean. All rights reserved.</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

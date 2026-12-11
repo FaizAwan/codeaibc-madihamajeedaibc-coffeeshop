@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservations | Ember & Bean</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="announcement">Free delivery on orders over PKR 3,000 &middot; Use code <strong>BREW10</strong> for 10% off</div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">&#9749;</span><span class="logo-text">Ember <em>&amp;</em> Bean</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link" data-page="index">Home</a>
+        <a href="menu.html" class="nav-link" data-page="menu">Menu</a>
+        <a href="about.html" class="nav-link" data-page="about">About</a>
+        <a href="story.html" class="nav-link" data-page="story">Our Story</a>
+        <a href="reservations.html" class="nav-link" data-page="reservations">Reservations</a>
+        <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">&#128269;</button>
+        <a href="account.html" class="icon-btn" aria-label="Account">&#128100;</a>
+        <a href="account.html#wishlist" class="icon-btn" aria-label="Wishlist">&#9825;<span class="badge" id="wishBadge">0</span></a>
+        <a href="cart.html" class="icon-btn" aria-label="Cart">&#128722;<span class="badge" id="cartBadge">0</span></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar"><div class="container"><input type="search" id="searchInput" placeholder="Search drinks and food..." aria-label="Search products"></div></div>
+  </header>
+
+  <section class="page-hero small">
+    <div class="container"><span class="eyebrow">Table Reservations</span><h1>Reserve Your Table</h1><p>Choose a time, and we will keep the best seat for you.</p></div>
+  </section>
+
+  <main class="section">
+    <div class="container split-wide">
+      <form class="card-panel" id="resForm">
+        <h3>Booking Details</h3>
+        <div class="form-grid">
+          <label>Date<input type="date" id="resDate" required></label>
+          <label>Time
+            <select id="resTime" required></select>
+          </label>
+          <label>Guests
+            <select id="resGuests">
+              <option value="1">1 guest</option><option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option><option value="4">4 guests</option>
+              <option value="5">5 guests</option><option value="6">6 guests</option>
+            </select>
+          </label>
+          <label>Seating
+            <select id="resSeating">
+              <option value="indoor">Indoor</option>
+              <option value="outdoor">Outdoor</option>
+            </select>
+          </label>
+          <label>Your name<input type="text" id="resName" required></label>
+          <label>Phone<input type="tel" id="resPhone" placeholder="03XXXXXXXXX" required></label>
+        </div>
+        <label>Special requests<textarea id="resNotes" rows="3" placeholder="Birthday, high chair, window seat..."></textarea></label>
+        <p class="form-msg" id="resAvail"></p>
+        <button class="btn btn-primary full" type="submit">Confirm Reservation</button>
+      </form>
+
+      <aside class="card-panel">
+        <h3>Availability</h3>
+        <p class="muted">Each seating area has 8 tables. A slot is blocked once all tables are booked for that time.</p>
+        <div id="slotGrid" class="slot-grid"></div>
+        <h3 class="mt">My Reservations</h3>
+        <div id="myRes"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a href="index.html" class="logo light"><span class="logo-mark">&#9749;</span><span class="logo-text">Ember <em>&amp;</em> Bean</span></a><p class="muted">Every Sip Tells a Story.</p></div>
+      <div><h4>Explore</h4><a href="menu.html">Menu</a><a href="about.html">About</a><a href="reservations.html">Reservations</a></div>
+      <div><h4>Account</h4><a href="account.html">My Account</a><a href="cart.html">Cart</a><a href="track.html">Track Order</a></div>
+      <div><h4>Visit</h4><p class="muted">12 Gulberg III, Lahore<br>+92 300 1234567</p></div>
+    </div>
+    <div class="footer-bottom">&copy; 2025 Ember &amp; Bean. All rights reserved.</div>
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/reservations.js"></script>
+</body>
+</html>
