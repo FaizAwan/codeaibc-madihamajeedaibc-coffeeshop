@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Ember & Oak</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="container section">
+    <p class="eyebrow">Contact</p>
+    <h1>We would love to hear from you</h1>
+
+    <div class="grid-2 section-gap">
+      <div>
+        <h3>Visit us</h3>
+        <p class="muted">14 Oak Lane, Gulberg III, Lahore</p>
+        <h3>Opening hours</h3>
+        <p class="muted">Tuesday to Sunday, 12:00 to 23:00. Closed Mondays.</p>
+        <h3>Call us</h3>
+        <p class="muted">+92 42 3576 1200</p>
+      </div>
+
+      <form id="contact-form" class="card form-stack">
+        <label>Name <input name="name" required></label>
+        <label>Email <input name="email" type="email" required></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      toast("Thanks! We will reply soon.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>

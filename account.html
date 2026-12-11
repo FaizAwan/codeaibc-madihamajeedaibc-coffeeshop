@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Ember & Oak</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="container section" id="account-app">
+    <div id="auth-box" class="auth-box"></div>
+    <div id="account-box" hidden></div>
+    <section id="wishlist" class="section-gap">
+      <h2>Wishlist</h2>
+      <div id="wishlist-items" class="grid-3"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const user = getUser();
+      const authBox = document.getElementById("auth-box");
+      const accountBox = document.getElementById("account-box");
+      const wishBox = document.getElementById("wishlist-items");
+
+      function renderWishlist() {
+        const ids = getWishlist();
+        if (!ids.length) {
+          wishBox.innerHTML = '<p class="muted">Nothing saved yet. Browse the <a href="menu.html">menu</a>.</p>';
+          return;
+        }
+        wishBox.innerHTML = ids
+          .map((id) => findProduct(id))
+          .filter(Boolean)
+          .map(
+            (p) => `
+            <div class="card">
+              <h3>${p.name}</h3>
+              <p class="muted">${formatPKR(p.price)}</p>
+              <a class="btn btn-small" href="product.html?id=${encodeURIComponent(p.id)}">View</a>
+            </div>`
+          )
+          .join("");
+      }
+
+      function renderAccount(u) {
+        authBox.hidden = true;
+        accountBox.hidden = false;
+        const level = membershipLevel();
+        accountBox.innerHTML = `
+          <div class="card">
+            <h2>Hello, ${u.name}</h2>
+            <p class="muted">Loyalty points: <strong>${loyaltyPoints()}</strong> &middot; Level: ${level}</p>
+            <button class="btn btn-ghost" id="logout-btn">Log out</button>
+          </div>`;
+        document.getElementById("logout-btn").addEventListener("click", () => {
+          logout();
+          location.reload();
+        });
+      }
+
+      if (user) {
+        renderAccount(user);
+      } else {
+        authBox.innerHTML = `
+          <div class="card auth-card">
+            <h2>Log in or create an account</h2>
+            <form id="auth-form" class="form-stack">
+              <label>Name <input name="name" placeholder="Your name"></label>
+              <label>Email <input name="email" type="email" required></label>
+              <label>Password <input name="password" type="password" required minlength="4"></label>
+              <button class="btn" type="submit">Continue</button>
+            </form>
+          </div>`;
+        document.getElementById("auth-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          const d = new FormData(this);
+          const name = String(d.get("name") || "").trim() || String(d.get("email")).split("@")[0];
+          const u = { name, email: String(d.get("email")).trim().toLowerCase() };
+          setUser(u);
+          toast("Welcome, " + name);
+          renderAccount(u);
+        });
+      }
+
+      renderWishlist();
+    })();
+  </script>
+</body>
+</html>

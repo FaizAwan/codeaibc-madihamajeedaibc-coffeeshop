@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Ember & Oak</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header"></header>
+
+  <main class="container section">
+    <p class="eyebrow">Staff only</p>
+    <h1>Orders and reservations</h1>
+
+    <h2 class="section-gap">Orders</h2>
+    <div id="admin-orders" class="table-wrap"></div>
+
+    <h2 class="section-gap">Reservations</h2>
+    <div id="admin-reservations" class="table-wrap"></div>
+  </main>
+
+  <footer class="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    (function () {
+      const ordersBox = document.getElementById("admin-orders");
+      const resBox = document.getElementById("admin-reservations");
+      const orderStatuses = ["placed", "preparing", "out-for-delivery", "delivered"];
+      const resStatuses = ["pending", "confirmed", "cancelled"];
+
+      function options(list, current) {
+        return list
+          .map((s) => `<option value="${s}" ${s === current ? "selected" : ""}>${s}</option>`)
+          .join("");
+      }
+
+      function renderOrders() {
+        const orders = getOrders();
+        if (!orders.length) {
+          ordersBox.innerHTML = '<p class="muted">No orders yet.</p>';
+          return;
+        }
+        ordersBox.innerHTML = `
+          <table class="table">
+            <thead><tr><th>Code</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+              ${orders
+                .map(
+                  (o) => `
+                <tr>
+                  <td>${o.id}</td>
+                  <td>${formatPKR(o.total)}</td>
+                  <td><select data-order="${o.id}">${options(orderStatuses, o.status)}</select></td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>`;
+      }
+
+      function renderReservations() {
+        const items = getReservations();
+        if (!items.length) {
+          resBox.innerHTML = '<p class="muted">No reservations yet.</p>';
+          return;
+        }
+        resBox.innerHTML = `
+          <table class="table">
+            <thead><tr><th>Name</th><th>When</th><th>Guests</th><th>Status</th></tr></thead>
+            <tbody>
+              ${items
+                .map(
+                  (r) => `
+                <tr>
+                  <td>${r.name}</td>
+                  <td>${r.date} ${r.time}</td>
+                  <td>${r.guests}</td>
+                  <td><select data-res="${r.id}">${options(resStatuses, r.status)}</select></td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>`;
+      }
+
+      ordersBox.addEventListener("change", (e) => {
+        const id = e.target.dataset.order;
+        if (id) {
+          updateOrderStatus(id, e.target.value);
+          toast("Order updated");
+        }
+      });
+
+      resBox.addEventListener("change", (e) => {
+        const id = e.target.dataset.res;
+        if (id) {
+          updateReservationStatus(id, e.target.value);
+          toast("Reservation updated");
+        }
+      });
+
+      renderOrders();
+      renderReservations();
+    })();
+  </script>
+</body>
+</html>
